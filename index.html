@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ca" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>àNiMa | El Joc com a Recurs Pedagògic i Professional</title>
+    <meta name="description" content="Assessorem i formem professionals, gabinets i centres de Barcelona en l’ús estructural del joc en la reeducació infantil i juvenil.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans per al text, Fraunces per als titulars editorials -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Fraunces"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Variables de disseny basades en la paleta corporativa */
+        :root {
+            --color-bg: #FDFBF7;         /* Crema molt suau */
+            --color-primary: #1A3636;    /* Blau petroli / Verd pi fosc */
+            --color-secondary: #D97450;  /* Terracota suau */
+            --color-accent: #E2E7E1;     /* Verd sàlvia */
+            --color-accent-dark: #7A828A;/* Lila grisós */
+            --color-text: #2B2B2B;       /* Carbó suau */
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .font-editorial {
+            font-family: 'Fraunces', serif;
+        }
+
+        /* Millora de focus per a accessibilitat */
+        button:focus, a:focus, input:focus, select:focus, textarea:focus {
+            outline: 2px solid var(--color-secondary);
+            outline-offset: 2px;
+        }
+
+        /* Transició de canvi de pàgina elegant */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Estil abstracte d'elements inspirats en taulers de joc (línies de fons fines) */
+        .board-grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(26, 54, 54, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(26, 54, 54, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#E2E7E1] selection:text-[#1A3636]">
+
+    <!-- CAPÇALERA / HEADER DE LA WEB -->
+    <header class="sticky top-0 z-50 bg-[#FDFBF7]/90 backdrop-blur-md border-b border-[#E2E7E1] transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Logotip de la marca amb grafia exacta -->
+            <a href="#" onclick="navigateTo('inici'); return false;" class="flex items-center space-x-2 group" aria-label="Anar a la pàgina d'inici d'àNiMa">
+                <span class="font-editorial text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1A3636] transition-colors duration-200 group-hover:text-[#D97450]">
+                    àNiMa
+                </span>
+                <span class="h-2 w-2 rounded-full bg-[#D97450] animate-pulse"></span>
+            </a>
+
+            <!-- Menú de Navegació de Desktop -->
+            <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2" aria-label="Menú principal">
+                <a href="#" onclick="navigateTo('inici')" class="nav-link px-3 py-2 text-sm font-medium text-[#1A3636] hover:text-[#D97450] rounded-md transition-colors" data-page="inici">Inici</a>
+                <a href="#" onclick="navigateTo('serveis')" class="nav-link px-3 py-2 text-sm font-medium text-[#2B2B2B] hover:text-[#D97450] rounded-md transition-colors" data-page="serveis">Serveis</a>
+                <a href="#" onclick="navigateTo('metodologia')" class="nav-link px-3 py-2 text-sm font-medium text-[#2B2B2B] hover:text-[#D97450] rounded-md transition-colors" data-page="metodologia">Metodologia</a>
+                <a href="#" onclick="navigateTo('centres')" class="nav-link px-3 py-2 text-sm font-medium text-[#2B2B2B] hover:text-[#D97450] rounded-md transition-colors" data-page="centres">Per a centres</a>
+                <a href="#" onclick="navigateTo('professionals')" class="nav-link px-3 py-2 text-sm font-medium text-[#2B2B2B] hover:text-[#D97450] rounded-md transition-colors" data-page="professionals">Per a professionals</a>
+                <a href="#" onclick="navigateTo('recursos')" class="nav-link px-3 py-2 text-sm font-medium text-[#2B2B2B] hover:text-[#D97450] rounded-md transition-colors" data-page="recursos">Recursos</a>
+                <a href="#" onclick="navigateTo('sobre')" class="nav-link px-3 py-2 text-sm font-medium text-[#2B2B2B] hover:text-[#D97450] rounded-md transition-colors" data-page="sobre">Sobre àNiMa</a>
+                <a href="#" onclick="navigateTo('contacte')" class="nav-link px-3 py-2 text-sm font-medium text-[#2B2B2B] hover:text-[#D97450] rounded-md transition-colors" data-page="contacte">Contacte</a>
+            </nav>
+
+            <!-- Botó d'Acció Directe (Desktop) -->
+            <div class="hidden lg:block">
+                <a href="#" onclick="navigateTo('contacte', ''); return false;" class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-[#FDFBF7] bg-[#1A3636] hover:bg-[#2A4D4D] rounded-md transition-colors shadow-sm">
+                    Demanar una proposta
+                </a>
+            </div>
+
+            <!-- Botó Menú Mòbil -->
+            <button type="button" id="mobile-menu-btn" class="lg:hidden p-2 rounded-md text-[#1A3636] hover:bg-[#E2E7E1] transition-colors" aria-expanded="false" aria-label="Obrir menú de navegació">
+                <svg id="hamburger-icon" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                <svg id="close-icon" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menú de Navegació Mòbil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#FDFBF7] border-b border-[#E2E7E1] px-4 pt-2 pb-6 space-y-2">
+            <a href="#" onclick="navigateTo('inici')" class="mobile-nav-link block px-4 py-2.5 text-base font-semibold text-[#1A3636] bg-[#E2E7E1]/50 rounded-md" data-page="inici">Inici</a>
+            <a href="#" onclick="navigateTo('serveis')" class="mobile-nav-link block px-4 py-2.5 text-base font-medium text-[#2B2B2B] hover:bg-[#E2E7E1]/30 rounded-md" data-page="serveis">Serveis</a>
+            <a href="#" onclick="navigateTo('metodologia')" class="mobile-nav-link block px-4 py-2.5 text-base font-medium text-[#2B2B2B] hover:bg-[#E2E7E1]/30 rounded-md" data-page="metodologia">Metodologia</a>
+            <a href="#" onclick="navigateTo('centres')" class="mobile-nav-link block px-4 py-2.5 text-base font-medium text-[#2B2B2B] hover:bg-[#E2E7E1]/30 rounded-md" data-page="centres">Per a centres</a>
+            <a href="#" onclick="navigateTo('professionals')" class="mobile-nav-link block px-4 py-2.5 text-base font-medium text-[#2B2B2B] hover:bg-[#E2E7E1]/30 rounded-md" data-page="professionals">Per a professionals</a>
+            <a href="#" onclick="navigateTo('recursos')" class="mobile-nav-link block px-4 py-2.5 text-base font-medium text-[#2B2B2B] hover:bg-[#E2E7E1]/30 rounded-md" data-page="recursos">Recursos</a>
+            <a href="#" onclick="navigateTo('sobre')" class="mobile-nav-link block px-4 py-2.5 text-base font-medium text-[#2B2B2B] hover:bg-[#E2E7E1]/30 rounded-md" data-page="sobre">Sobre àNiMa</a>
+            <a href="#" onclick="navigateTo('contacte')" class="mobile-nav-link block px-4 py-2.5 text-base font-medium text-[#2B2B2B] hover:bg-[#E2E7E1]/30 rounded-md" data-page="contacte">Contacte</a>
+            <div class="pt-4 px-4">
+                <a href="#" onclick="navigateTo('contacte', ''); return false;" class="block w-full text-center py-3 text-sm font-semibold text-[#FDFBF7] bg-[#1A3636] hover:bg-[#2A4D4D] rounded-md transition-colors">
+                    Demanar una proposta
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow">
+
+        <!-- ================= PÀGINA d'INICI ================= -->
+        <section id="page-inici" class="page-section active">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden board-grid-bg py-16 sm:py-24 lg:py-32 border-b border-[#E2E7E1]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#E2E7E1] text-[#1A3636] uppercase tracking-wider">
+                                Consultoria pedagògica
+                            </span>
+                            <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl text-[#1A3636] font-semibold leading-tight">
+                                El joc com a recurs amb sentit i intenció
+                            </h1>
+                            <p class="text-lg text-[#2B2B2B] leading-relaxed max-w-2xl">
+                                A <span class="font-bold">àNiMa</span> acompanyem professionals i equips que treballen amb infants i adolescents perquè puguin fer servir el joc com a eina de treball amb més criteri, més recursos i més intenció.
+                            </p>
+                            <p class="text-base text-[#2B2B2B] leading-relaxed max-w-2xl">
+                                No es tracta només de jugar. Es tracta de saber què pot aportar cada recurs lúdic, com adaptar-lo i com integrar-lo dins d’una pràctica professional real.
+                            </p>
+                            <div class="pt-4 flex flex-col sm:flex-row gap-4">
+                                <a href="#" onclick="navigateTo('contacte'); return false;" class="inline-flex items-center justify-center px-6 py-3.5 text-base font-semibold text-[#FDFBF7] bg-[#1A3636] hover:bg-[#2A4D4D] rounded-md transition-colors shadow-sm">
+                                    Vull parlar amb àNiMa
+                                </a>
+                                <a href="#" onclick="navigateTo('serveis'); return false;" class="inline-flex items-center justify-center px-6 py-3.5 text-base font-semibold text-[#1A3636] border border-[#1A3636] hover:bg-[#E2E7E1]/50 rounded-md transition-colors">
+                                    Veure què podem fer
+                                </a>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5 relative">
+                            <!-- Vectorial representatiu modern i minimalista del treball professional -->
+                            <div class="aspect-square w-full rounded-2xl bg-[#E2E7E1]/40 border border-[#1A3636]/10 p-8 flex flex-col justify-between relative overflow-hidden shadow-sm">
+                                <div class="absolute inset-0 opacity-10 bg-grid"></div>
+                                <div class="flex justify-between items-start">
+                                    <div class="space-y-1">
+                                        <div class="text-xs font-semibold text-[#1A3636]/60 uppercase tracking-widest">Observació i Adaptació</div>
+                                        <div class="font-editorial text-lg text-[#1A3636] font-semibold">Sessió de Treball #08</div>
+                                    </div>
+                                    <span class="px-2 py-1 text-[10px] font-bold bg-[#D97450] text-white rounded">àNiMa METODOLOGIA</span>
+                                </div>
+                                
+                                <!-- Composable visual abstracte de fitxes i tauler -->
+                                <div class="my-auto py-8 flex justify-center items-center relative">
+                                    <div class="w-48 h-48 rounded-lg border-2 border-dashed border-[#1A3636]/20 flex items-center justify-center relative rotate-6">
+                                        <div class="w-32 h-32 bg-[#FDFBF7] border border-[#1A3636]/10 rounded shadow-md p-4 rotate-[-12deg] flex flex-col justify-between">
+                                            <div class="flex justify-between">
+                                                <div class="w-3 h-3 rounded-full bg-[#1A3636]"></div>
+                                                <div class="w-6 h-1 bg-[#1A3636]/30 rounded"></div>
+                                            </div>
+                                            <div class="space-y-1">
+                                                <div class="h-2 w-full bg-[#1A3636]/10 rounded"></div>
+                                                <div class="h-2 w-2/3 bg-[#1A3636]/10 rounded"></div>
+                                            </div>
+                                        </div>
+                                        <div class="absolute -right-4 -bottom-4 w-12 h-12 rounded-full bg-[#D97450] text-white flex items-center justify-center font-bold text-sm shadow-md border-2 border-[#FDFBF7]">
+                                            +A
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="text-xs text-[#2B2B2B]/70 italic flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-[#D97450]" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z"></path></svg>
+                                    [Fotografia Documental: Mans d’un professional adaptant les regles de joc en una taula de planificació]
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloc de Problema -->
+            <div class="py-16 sm:py-24 bg-[#FDFBF7] border-b border-[#E2E7E1]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+                        <h2 class="font-editorial text-3xl sm:text-4xl text-[#1A3636] font-semibold">
+                            Tenir una prestatgeria plena de jocs no sempre és suficient
+                        </h2>
+                        <div class="h-1 w-20 bg-[#D97450] mx-auto"></div>
+                        <p class="text-base sm:text-lg text-[#2B2B2B] leading-relaxed">
+                            Molts centres tenen jocs de taula que s’utilitzen de tant en tant, sense gairebé temps per pensar quin encaixa millor en cada sessió, què es pot treballar amb ell o com adaptar-lo a cada infant.
+                        </p>
+                        <p class="text-base text-[#2B2B2B]/80 max-w-2xl mx-auto">
+                            A vegades el joc acaba sent un premi, un recurs per omplir els últims minuts o una activitat que funciona perquè sí. Però també pot ser una eina molt més potent. A àNiMa ajudem a posar ordre, criteri i intenció darrere dels recursos que ja teniu —i dels que potser encara us falten.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Targeta 1 -->
+                        <div class="bg-[#FDFBF7] border border-[#E2E7E1] p-8 rounded-lg space-y-4 hover:border-[#1A3636]/30 transition-all">
+                            <div class="w-10 h-10 rounded-md bg-[#D97450]/10 flex items-center justify-center text-[#D97450]">
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                            </div>
+                            <h3 class="font-editorial text-xl font-semibold text-[#1A3636]">Jocs sense una funció clara</h3>
+                            <p class="text-sm text-[#2B2B2B] leading-relaxed">
+                                Quan no hi ha un objectiu darrere, és difícil saber si el joc està ajudant o només entretenint.
+                            </p>
+                        </div>
+                        <!-- Targeta 2 -->
+                        <div class="bg-[#FDFBF7] border border-[#E2E7E1] p-8 rounded-lg space-y-4 hover:border-[#1A3636]/30 transition-all">
+                            <div class="w-10 h-10 rounded-md bg-[#D97450]/10 flex items-center justify-center text-[#D97450]">
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /></svg>
+                            </div>
+                            <h3 class="font-editorial text-xl font-semibold text-[#1A3636]">Materials que no acaben d’encaixar</h3>
+                            <p class="text-sm text-[#2B2B2B] leading-relaxed">
+                                Un mateix joc pot funcionar molt bé amb un infant i no tenir cap sentit amb un altre. Cal saber què mirar abans de treure’l de la capsa.
+                            </p>
+                        </div>
+                        <!-- Targeta 3 -->
+                        <div class="bg-[#FDFBF7] border border-[#E2E7E1] p-8 rounded-lg space-y-4 hover:border-[#1A3636]/30 transition-all">
+                            <div class="w-10 h-10 rounded-md bg-[#D97450]/10 flex items-center justify-center text-[#D97450]">
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                            </div>
+                            <h3 class="font-editorial text-xl font-semibold text-[#1A3636]">Equips que treballen amb criteris diferents</h3>
+                            <p class="text-sm text-[#2B2B2B] leading-relaxed">
+                                Compartir eines i una manera comuna d’utilitzar-les ajuda que les sessions siguin més coherents.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloc de Proposta de Valor -->
+            <div class="py-16 sm:py-24 bg-[#E2E7E1]/30 border-b border-[#E2E7E1]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="lg:flex lg:items-center lg:justify-between mb-12">
+                        <div class="max-w-xl">
+                            <h2 class="font-editorial text-3xl sm:text-4xl text-[#1A3636] font-semibold">
+                                Del joc a una eina de treball
+                            </h2>
+                            <p class="mt-4 text-base sm:text-lg text-[#2B2B2B] font-medium">
+                                No venim a dir-vos quin és “el millor joc”. Venim a ajudar-vos a decidir quin recurs pot tenir més sentit en cada situació.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-[#FDFBF7] p-8 rounded-lg border border-[#E2E7E1]">
+                            <div class="text-[#D97450] font-editorial text-5xl font-light mb-4">01</div>
+                            <h3 class="font-editorial text-xl font-bold text-[#1A3636] mb-2">Escollir</h3>
+                            <p class="text-sm text-[#2B2B2B] leading-relaxed">
+                                Quin joc pot encaixar amb allò que voleu treballar? Què demana a l’infant? Quines dificultats pot generar?
+                            </p>
+                        </div>
+                        <div class="bg-[#FDFBF7] p-8 rounded-lg border border-[#E2E7E1]">
+                            <div class="text-[#D97450] font-editorial text-5xl font-light mb-4">02</div>
+                            <h3 class="font-editorial text-xl font-bold text-[#1A3636] mb-2">Adaptar</h3>
+                            <p class="text-sm text-[#2B2B2B] leading-relaxed">
+                                Canviar normes, reduir informació, modificar torns, ajustar la competició o simplificar materials pot transformar completament una partida.
+                            </p>
+                        </div>
+                        <div class="bg-[#FDFBF7] p-8 rounded-lg border border-[#E2E7E1]">
+                            <div class="text-[#D97450] font-editorial text-5xl font-light mb-4">03</div>
+                            <h3 class="font-editorial text-xl font-bold text-[#1A3636] mb-2">Observar</h3>
+                            <p class="text-sm text-[#2B2B2B] leading-relaxed">
+                                El que passa mentre es juga també dona informació. Com espera, com s’expressa, com reacciona, com pensa o com resol una dificultat pot ser molt rellevant per a la pràctica professional.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloc de Serveis Resumits -->
+            <div class="py-16 sm:py-24 bg-[#FDFBF7] border-b border-[#E2E7E1]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-12">
+                        <div>
+                            <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Serveis</span>
+                            <h2 class="font-editorial text-3xl sm:text-4xl text-[#1A3636] font-semibold mt-2">
+                                Com us podem acompanyar
+                            </h2>
+                        </div>
+                        <button onclick="navigateTo('serveis')" class="mt-4 md:mt-0 text-sm font-semibold text-[#1A3636] hover:text-[#D97450] flex items-center gap-1 group transition-colors">
+                            Veure tots els serveis detallats
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="border-t border-[#E2E7E1] pt-6 space-y-3">
+                            <h3 class="text-lg font-bold text-[#1A3636]">Formació per a equips</h3>
+                            <p class="text-sm text-[#2B2B2B]/80 leading-relaxed">
+                                Tallers pràctics per pensar, provar i adaptar jocs de taula des de la realitat del vostre centre.
+                            </p>
+                        </div>
+                        <div class="border-t border-[#E2E7E1] pt-6 space-y-3">
+                            <h3 class="text-lg font-bold text-[#1A3636]">Revisió de recursos i metodologia</h3>
+                            <p class="text-sm text-[#2B2B2B]/80 leading-relaxed">
+                                Mirem què teniu, com ho feu servir i què podria funcionar millor. Sense acumular materials innecessaris.
+                            </p>
+                        </div>
+                        <div class="border-t border-[#E2E7E1] pt-6 space-y-3">
+                            <h3 class="text-lg font-bold text-[#1A3636]">Acompanyament en el dia a dia</h3>
+                            <p class="text-sm text-[#2B2B2B]/80 leading-relaxed">
+                                Després de la formació, seguim al costat de l’equip perquè les idees no es quedin en una carpeta o en unes diapositives.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 text-center">
+                        <button onclick="navigateTo('serveis')" class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-[#FDFBF7] bg-[#1A3636] hover:bg-[#2A4D4D] rounded-md transition-colors">
+                            Veure els serveis
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloc "Per què àNiMa" -->
+            <div class="py-16 sm:py-24 bg-[#E2E7E1]/20 border-b border-[#E2E7E1]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-6 space-y-6">
+                            <h2 class="font-editorial text-3xl sm:text-4xl text-[#1A3636] font-semibold leading-tight">
+                                Ens agraden els jocs. Però sobretot ens interessa què poden fer possible.
+                            </h2>
+                            <p class="text-base text-[#2B2B2B] leading-relaxed">
+                                àNiMa neix de dues experiències que no sempre van juntes: molts anys treballant amb infants i adolescents, i un coneixement profund del món dels jocs de taula.
+                            </p>
+                            <p class="text-base text-[#2B2B2B] leading-relaxed">
+                                Aquesta combinació ens permet mirar un joc més enllà de si és divertit o està de moda. Ens preguntem què demana, què pot facilitar, què pot dificultar i com es pot adaptar perquè tingui sentit per a cada professional i cada context.
+                            </p>
+                            <p class="text-base font-semibold text-[#1A3636]">
+                                No treballem des de receptes tancades. Treballem des de preguntes útils.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-6">
+                            <div class="bg-[#FDFBF7] p-8 sm:p-10 rounded-2xl border border-[#E2E7E1] space-y-6 shadow-sm">
+                                <h3 class="text-lg font-bold text-[#1A3636]">Valors claus del nostre acompanyament:</h3>
+                                <ul class="space-y-4" aria-label="Valors d'àNiMa">
+                                    <li class="flex items-start gap-3">
+                                        <div class="flex-shrink-0 mt-1 text-[#D97450]">
+                                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-[#1a3636]">Experiència sectorial real</h4>
+                                            <p class="text-sm text-[#2B2B2B]/80">Experiència en reeducació, llenguatge i atenció a infants i adolescents.</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <div class="flex-shrink-0 mt-1 text-[#D97450]">
+                                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-[#1a3636]">Divulgació tècnica</h4>
+                                            <p class="text-sm text-[#2B2B2B]/80 font-normal">Formació i divulgació especialitzada en jocs de taula.</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <div class="flex-shrink-0 mt-1 text-[#D97450]">
+                                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-[#1a3636]">Orientació pragmàtica</h4>
+                                            <p class="text-sm text-[#2B2B2B]/80">Propostes pensades per al dia a dia, no per a un món ideal.</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloc de Procés -->
+            <div class="py-16 sm:py-24 bg-[#FDFBF7] border-b border-[#E2E7E1]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-3xl mb-16">
+                        <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Com col·laborem</span>
+                        <h2 class="font-editorial text-3xl sm:text-4xl text-[#1A3636] font-semibold mt-2">
+                            No arribem amb un catàleg tancat
+                        </h2>
+                        <p class="mt-4 text-base text-[#2B2B2B]/80">
+                            Cada centre treballa d’una manera diferent. Té perfils professionals diferents, recursos diferents i necessitats diferents. Per洍ò comencem sempre escoltant.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                        <!-- Pas 1 -->
+                        <div class="space-y-4">
+                            <div class="text-[#D97450] font-editorial text-4xl font-bold">1.</div>
+                            <h3 class="font-bold text-[#1A3636] text-lg">Ens expliqueu què necessiteu</h3>
+                            <p class="text-sm text-[#2B2B2B]/80 leading-relaxed">
+                                Parlem del vostre equip, del vostre context i d’allò que us agradaria millorar.
+                            </p>
+                        </div>
+                        <!-- Pas 2 -->
+                        <div class="space-y-4 border-t md:border-t-0 md:border-l border-[#E2E7E1] pt-6 md:pt-0 md:pl-6">
+                            <div class="text-[#D97450] font-editorial text-4xl font-bold">2.</div>
+                            <h3 class="font-bold text-[#1A3636] text-lg">Preparem una proposta a mida</h3>
+                            <p class="text-sm text-[#2B2B2B]/80 leading-relaxed">
+                                Pensem un format que tingui sentit: una formació, una revisió de recursos, un acompanyament o una combinació.
+                            </p>
+                        </div>
+                        <!-- Pas 3 -->
+                        <div class="space-y-4 border-t md:border-t-0 md:border-l border-[#E2E7E1] pt-6 md:pt-0 md:pl-6">
+                            <div class="text-[#D97450] font-editorial text-4xl font-bold">3.</div>
+                            <h3 class="font-bold text-[#1A3636] text-lg">Treballem amb situacions reals</h3>
+                            <p class="text-sm text-[#2B2B2B]/80 leading-relaxed">
+                                Partim de materials, dubtes i casos habituals de la pràctica professional.
+                            </p>
+                        </div>
+                        <!-- Pas 4 -->
+                        <div class="space-y-4 border-t md:border-t-0 md:border-l border-[#E2E7E1] pt-6 md:pt-0 md:pl-6">
+                            <div class="text-[#D97450] font-editorial text-4xl font-bold">4.</div>
+                            <h3 class="font-bold text-[#1A3636] text-lg">Fem seguiment, si cal</h3>
+                            <p class="text-sm text-[#2B2B2B]/80 leading-relaxed">
+                                Perquè el més important no és sortir motivats d’una formació, sinó poder aplicar allò après després.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Final -->
+            <div class="py-16 sm:py-24 bg-[#1A3636] text-[#FDFBF7]">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+                    <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight">
+                        Voleu treure més partit dels jocs que feu servir?
+                    </h2>
+                    <p class="text-base sm:text-lg text-[#E2E7E1]/90 max-w-2xl mx-auto">
+                        Expliqueu-nos què esteu fent, què us costa o què us agradaria explorar. Buscarem una manera de treballar-hi que encaixi amb el vostre centre o la vostra pràctica.
+                    </p>
+                    <div class="pt-4">
+                        <button onclick="navigateTo('contacte')" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-[#1A3636] bg-[#FDFBF7] hover:bg-[#E2E7E1] rounded-md transition-all">
+                            Parlem-ne
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= PÀGINA DE SERVEIS ================= -->
+        <section id="page-serveis" class="page-section">
+            <div class="py-16 sm:py-24 bg-[#FDFBF7] border-b border-[#E2E7E1]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-3xl space-y-4 mb-16">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#E2E7E1] text-[#1A3636] uppercase tracking-wider">
+                            Els nostres serveis
+                        </span>
+                        <h1 class="font-editorial text-4xl sm:text-5xl text-[#1A3636] font-semibold">
+                            Formació, eines i acompanyament perquè els jocs no es quedin a la capsa
+                        </h1>
+                        <p class="text-lg text-[#2B2B2B] leading-relaxed">
+                            Cada centre i cada professional parteix d’un lloc diferent. Per això no treballem amb paquets tancats. Preparem propostes a mida segons les necessitats, los recursos disponibles, el tipus d’equip i el temps que es pugui dedicar al procés.
+                        </p>
+                    </div>
+
+                    <!-- Llista de Serveis Ampliada -->
+                    <div class="space-y-20">
+                        
+                        <!-- Servei 1 -->
+                        <div class="border-t-2 border-[#1A3636] pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                            <div class="lg:col-span-4 space-y-2">
+                                <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Servei 01</span>
+                                <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1A3636]">
+                                    Formació pràctica per a equips
+                                </h2>
+                                <p class="text-sm text-[#2B2B2B]/70 italic">[Imatge abstracte: Grup d'adults prenent apunts d'un joc en una pissarra de planificació]</p>
+                            </div>
+                            <div class="lg:col-span-8 space-y-6">
+                                <h3 class="font-editorial text-xl font-semibold text-[#1A3636]">Formacions pensades per tocar, provar, discutir i sortir amb idees aplicables</h3>
+                                <p class="text-sm sm:text-base text-[#2B2B2B] leading-relaxed">
+                                    Les nostres formacions no van només de conèixer jocs. Van de mirar-los amb ulls professionals.
+                                </p>
+                                <p class="text-sm sm:text-base text-[#2B2B2B] leading-relaxed">
+                                    Durant les sessions analitzem mecàniques, adaptem normes, pensem objectius, compartim dubtes i posem exemples que es puguin traslladar al dia a dia del centre.
+                                </p>
+                                <div class="bg-[#E2E7E1]/30 p-6 rounded-lg space-y-4">
+                                    <h4 class="font-bold text-sm text-[#1A3636] uppercase tracking-wide">Aspectes que es poden treballar:</h4>
+                                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-[#2B2B2B]" aria-label="Continguts de la formació">
+                                        <li class="flex items-center gap-2">✔ Com escollir un joc segons l’objectiu de la sessió.</li>
+                                        <li class="flex items-center gap-2">✔ Com adaptar un joc perquè sigui més accessible.</li>
+                                        <li class="flex items-center gap-2">✔ Treballar llenguatge, atenció o funcions executives.</li>
+                                        <li class="flex items-center gap-2">✔ Gestionar la frustració, els torns o la competició.</li>
+                                        <li class="flex items-center gap-2">✔ Com observar el que passa mentre l'infant juga.</li>
+                                        <li class="flex items-center gap-2">✔ Evitar la desconnexió del joc en la sessió.</li>
+                                    </ul>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-[#E2E7E1]">
+                                    <span class="text-xs text-[#2B2B2B]/70 italic">Cada formació es prepara a mida segons el perfil de l’equip, el temps disponible i les necessitats del centre.</span>
+                                    <button onclick="navigateTo('contacte', 'Formació per a equip')" class="px-5 py-2.5 bg-[#1A3636] hover:bg-[#2A4D4D] text-white text-xs font-bold rounded uppercase tracking-wider transition-colors">
+                                        Demanar una formació
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Servei 2 -->
+                        <div class="border-t-2 border-[#1A3636] pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                            <div class="lg:col-span-4 space-y-2">
+                                <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Servei 02</span>
+                                <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1A3636]">
+                                    Revisió de recursos i metodologia
+                                </h2>
+                                <p class="text-sm text-[#2B2B2B]/70 italic">[Imatge abstracte: Fitxes de colors ordenades geomètricament sobre una prestatgeria]</p>
+                            </div>
+                            <div class="lg:col-span-8 space-y-6">
+                                <h3 class="font-editorial text-xl font-semibold text-[#1A3636]">Abans de comprar més jocs, potser convé mirar què ja teniu</h3>
+                                <p class="text-sm sm:text-base text-[#2B2B2B] leading-relaxed">
+                                    És habitual que un centre acumuli materials amb el temps. Alguns funcionen molt bé, d’altres s’utilitzen poc i alguns han quedat oblidats perquè ningú no sap ben bé com encaixar-los.
+                                </p>
+                                <p class="text-sm sm:text-base text-[#2B2B2B] leading-relaxed">
+                                    A àNiMa revisem els recursos disponibles i us ajudem a donar-los una funció més clara.
+                                </p>
+                                <div class="bg-[#E2E7E1]/30 p-6 rounded-lg">
+                                    <h4 class="font-bold text-sm text-[#1A3636] uppercase tracking-wide mb-3">Què inclou aquest procés:</h4>
+                                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-[#2B2B2B]" aria-label="Fases de revisió de recursos">
+                                        <li class="flex items-center gap-2">• Inventari i estat dels jocs del centre.</li>
+                                        <li class="flex items-center gap-2">• Anàlisi del seu ús actual.</li>
+                                        <li class="flex items-center gap-2">• Identificació de materials infrautilitzats.</li>
+                                        <li class="flex items-center gap-2">• Detenció de necessitats de compra reals.</li>
+                                        <li class="flex items-center gap-2">• Adaptacions específiques de materials existents.</li>
+                                    </ul>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-[#E2E7E1]">
+                                    <span class="text-xs text-[#2B2B2B]/70 italic">El resultat és una mirada més ordenada i pràctica sobre els recursos del centre.</span>
+                                    <button onclick="navigateTo('contacte', 'Revisió de recursos')" class="px-5 py-2.5 bg-[#1A3636] hover:bg-[#2A4D4D] text-white text-xs font-bold rounded uppercase tracking-wider transition-colors">
+                                        Vull revisar els recursos del meu centre
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Servei 3 -->
+                        <div class="border-t-2 border-[#1A3636] pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                            <div class="lg:col-span-4 space-y-2">
+                                <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Servei 03</span>
+                                <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1A3636]">
+                                    Acompanyament d’implementació
+                                </h2>
+                                <p class="text-sm text-[#2B2B2B]/70 italic">[Imatge abstracte: Quadern professional d'anotacions metodològiques de camp]</p>
+                            </div>
+                            <div class="lg:col-span-8 space-y-6">
+                                <h3 class="font-editorial text-xl font-semibold text-[#1A3636]">La formació pot ser l’inici. El canvi acostuma a venir després.</h3>
+                                <p class="text-sm sm:text-base text-[#2B2B2B] leading-relaxed">
+                                    És fàcil sortir d’una formació amb moltes idees. El difícil és trobar el moment, la manera i la confiança per incorporar-les a la pràctica.
+                                </p>
+                                <p class="text-sm sm:text-base text-[#2B2B2B] leading-relaxed">
+                                    Per això també oferim acompanyament posterior. Ens reunim amb l’equip, revisem dubtes, pensem adaptacions i aterrem les propostes en situacions que han passat de veritat.
+                                </p>
+                                <div class="bg-[#E2E7E1]/30 p-6 rounded-lg">
+                                    <h4 class="font-bold text-sm text-[#1A3636] uppercase tracking-wide mb-3">La col·laboració pot incloure:</h4>
+                                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-[#2B2B2B]" aria-label="Activitats d'acompanyament">
+                                        <li class="flex items-center gap-2">✓ Sessions periòdiques de seguiment tècnic.</li>
+                                        <li class="flex items-center gap-2">✓ Anàlisi de casos reals (anonimitzats).</li>
+                                        <li class="flex items-center gap-2">✓ Espais de resolució d'incidències tècniques.</li>
+                                        <li class="flex items-center gap-2">✓ Disseny de materials de suport per a l'equip.</li>
+                                    </ul>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-[#E2E7E1]">
+                                    <span class="text-xs text-[#2B2B2B]/70 italic">Ens adaptem als ritmes reals i les càrregues de treball del vostre equip.</span>
+                                    <button onclick="navigateTo('contacte', 'Acompanyament d’implementació')" class="px-5 py-2.5 bg-[#1A3636] hover:bg-[#2A4D4D] text-white text-xs font-bold rounded uppercase tracking-wider transition-colors">
+                                        Parlar d’un acompanyament
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Servei 4 -->
+                        <div class="border-t-2 border-[#1A3636] pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                            <div class="lg:col-span-4 space-y-2">
+                                <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Servei 04</span>
+                                <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1A3636]">
+                                    Assessorament per a professionals
+                                </h2>
+                                <p class="text-sm text-[#2B2B2B]/70 italic">[Imatge abstracte: Trobada un a un en una taula amb dossiers i components de fusta]</p>
+                            </div>
+                            <div class="lg:col-span-8 space-y-6">
+                                <h3 class="font-editorial text-xl font-semibold text-[#1A3636]">Un espai per pensar la teva pràctica amb més calma</h3>
+                                <p class="text-sm sm:text-base text-[#2B2B2B] leading-relaxed">
+                                    Hi ha professionals que ja utilitzen jocs de taula, però tenen dubtes: quin joc encaixa amb un objectiu concret, com adaptar-lo, com fer-lo més simple, com treballar amb un perfil determinat o com donar més estructura a una sessió.
+                                </p>
+                                <p class="text-sm sm:text-base text-[#2B2B2B] leading-relaxed">
+                                    L’assessorament individual o en petit grup serveix per posar paraules a aquests dubtes i buscar alternatives realistes.
+                                </p>
+                                <p class="text-sm text-[#2B2B2B]">
+                                    Treballem de forma directa amb les teves pròpies eines, materials i situacions reals extretes de la teva experiència professional.
+                                </p>
+                                <div class="bg-[#7A828A]/10 border-l-4 border-[#7A828A] p-4 rounded-r-lg">
+                                    <p class="text-xs text-[#2B2B2B] font-semibold uppercase tracking-wider">Avís Clar i Professional:</p>
+                                    <p class="text-sm text-[#2B2B2B]/80 mt-1">Aquest servei no és supervisió clínica ni intervenció directa amb infants. És un espai de consultoria pedagògica i metodològica.</p>
+                                </div>
+                                <div class="flex items-center justify-between pt-4 border-t border-[#E2E7E1]">
+                                    <span class="text-xs text-[#2B2B2B]/70 italic">Sessió en format flexible presencial o de manera online.</span>
+                                    <button onclick="navigateTo('contacte', 'Assessorament professional')" class="px-5 py-2.5 bg-[#1A3636] hover:bg-[#2A4D4D] text-white text-xs font-bold rounded uppercase tracking-wider transition-colors">
+                                        Demanar assessorament
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= PÀGINA DE METODOLOGIA ================= -->
+        <section id="page-metodologia" class="page-section">
+            <div class="py-16 sm:py-24 bg-[#FDFBF7] border-b border-[#E2E7E1]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-3xl space-y-4 mb-16">
+                        <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Com treballem</span>
+                        <h1 class="font-editorial text-4xl sm:text-5xl text-[#1A3636] font-semibold">
+                            El joc pot ser molt més que un recurs per motivar
+                        </h1>
+                        <p class="text-lg text-[#2B2B2B] leading-relaxed">
+                            Un joc de taula no funciona perquè sí. Pot ser útil, però també pot generar frustració, massa espera, massa lectura, massa soroll o un nivell de dificultat que no encaixa amb la persona que tenim davant.
+                        </p>
+                        <p class="text-base text-[#2B2B2B]/80 font-semibold">
+                            Per això, abans de fer servir un joc, convé fer-se algunes preguntes de fons.
+                        </p>
+                    </div>
+
+                    <!-- El nostre punt de partida (Llista vertical estil editorial) -->
+                    <div class="space-y-12 max-w-4xl">
+                        <h2 class="font-editorial text-2xl font-bold text-[#1A3636] border-b border-[#E2E7E1] pb-4">El nostre punt de partida metodològic</h2>
+                        
+                        <div class="flex flex-col md:flex-row gap-6 items-start">
+                            <div class="w-12 h-12 rounded-full bg-[#1A3636] text-[#FDFBF7] flex items-center justify-center font-bold text-lg flex-shrink-0">
+                                01
+                            </div>
+                            <div class="space-y-2">
+                                <h3 class="font-editorial text-xl font-semibold text-[#1A3636]">Què volem treballar?</h3>
+                                <p class="text-sm sm:text-base text-[#2B2B2B]/80 leading-relaxed">
+                                    No és el mateix voler practicar vocabulari, observar estratègies, treballar flexibilitat, generar conversa o entrenar la tolerància a l’error. Tot comença per delimitar clarament l'objectiu pedagògic primari.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row gap-6 items-start">
+                            <div class="w-12 h-12 rounded-full bg-[#1A3636] text-[#FDFBF7] flex items-center justify-center font-bold text-lg flex-shrink-0">
+                                02
+                            </div>
+                            <div class="space-y-2">
+                                <h3 class="font-editorial text-xl font-semibold text-[#1A3636]">Quin joc ens pot ajudar?</h3>
+                                <p class="text-sm sm:text-base text-[#2B2B2B]/80 leading-relaxed">
+                                    Mirem amb precisió i desgranem les mecàniques, les normes, el ritme de la partida, la càrrega verbal explícita i implícita, el grau de competició, els temps reals d'espera i la complexitat global dels materials.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row gap-6 items-start">
+                            <div class="w-12 h-12 rounded-full bg-[#1A3636] text-[#FDFBF7] flex items-center justify-center font-bold text-lg flex-shrink-0">
+                                03
+                            </div>
+                            <div class="space-y-2">
+                                <h3 class="font-editorial text-xl font-semibold text-[#1A3636]">Què cal adaptar?</h3>
+                                <p class="text-sm sm:text-base text-[#2B2B2B]/80 leading-relaxed">
+                                    De vegades no cal canviar de joc. Cal canviar la manera de jugar-hi. Reduir la informació visible, introduir regles de suport visuals o simplificar les condicions de victòria obre les portes a la participació activa.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row gap-6 items-start">
+                            <div class="w-12 h-12 rounded-full bg-[#1A3636] text-[#FDFBF7] flex items-center justify-center font-bold text-lg flex-shrink-0">
+                                04
+                            </div>
+                            <div class="space-y-2">
+                                <h3 class="font-editorial text-xl font-semibold text-[#1A3636]">Què observem mentre es juga?</h3>
+                                <p class="text-sm sm:text-base text-[#2B2B2B]/80 leading-relaxed">
+                                    El joc pot ajudar a veure com una persona pren decisions, com demana ajuda, com reacciona davant l’error o com manté l’atenció. Aquests indicadors són d'altíssim valor per ajustar futures línies d'actuació pedagògica.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row gap-6 items-start">
+                            <div class="w-12 h-12 rounded-full bg-[#1A3636] text-[#FDFBF7] flex items-center justify-center font-bold text-lg flex-shrink-0">
+                                05
+                            </div>
+                            <div class="space-y-2">
+                                <h3 class="font-editorial text-xl font-semibold text-[#1A3636]">Com ho connectem amb la resta?</h3>
+                                <p class="text-sm sm:text-base text-[#2B2B2B]/80 leading-relaxed">
+                                    El joc no hauria de quedar aïllat en la sessió. Cal pensar com allò que passa a la partida es pot traslladar a altres activitats, materials o contextos d'aprenentatge.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bloc d'Anàlisi de Joc -->
+                    <div class="mt-20 bg-[#E2E7E1]/30 rounded-2xl p-8 sm:p-12 border border-[#E2E7E1] grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <div class="lg:col-span-5 space-y-4">
+                            <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Rigors i Criteris</span>
+                            <h2 class="font-editorial text-2xl sm:text-3xl text-[#1A3636] font-semibold leading-tight">
+                                Què mirem quan analitzem un joc?
+                            </h2>
+                            <p class="text-sm text-[#2B2B2B]">
+                                Mirem molt més enllà de la fitxa simplista de l'edat suggerida per l'editorial. Posem la lupa on realment importa.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-7">
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-[#2B2B2B]" aria-label="Criteris d'anàlisi de jocs">
+                                <li class="flex items-start gap-2">✔ La dificultat real de les normes d'entrada.</li>
+                                <li class="flex items-start gap-2">✔ La quantitat d'informació que cal retenir per torn.</li>
+                                <li class="flex items-start gap-2">✔ El nivell exacte de lectura i expressió oral exigit.</li>
+                                <li class="flex items-start gap-2">✔ El temps d'espera (downtime) entre torns.</li>
+                                <li class="flex items-start gap-2">✔ El grau de competició directa o de cooperació.</li>
+                                <li class="flex items-start gap-2">✔ La demanda real d'anticipació i planificació.</li>
+                                <li class="flex items-start gap-2">✔ Les exigències motrius i de percepció visual.</li>
+                                <li class="flex items-start gap-2">✔ Les possibilitats reals de variació del material.</li>
+                                <li class="flex items-start gap-2 col-span-1 sm:col-span-2 text-[#D97450] font-semibold mt-2">
+                                    ✔ Els riscos potencials en perfils amb dificultats d'atenció o inhibició.</li>
+                            </ul>
+                            <div class="mt-8 pt-6 border-t border-[#1A3636]/10 text-center sm:text-left">
+                                <span class="inline-block bg-[#FDFBF7] px-6 py-3 rounded border border-[#E2E7E1] text-xs sm:text-sm font-semibold text-[#1A3636]">
+                                    No busquem jocs “bons” o “dolents”. Busquem jocs que tinguin sentit per a una situació concreta.
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= PÀGINA "PER A CENTRES" ================= -->
+        <section id="page-centres" class="page-section">
+            <div class="py-16 sm:py-24 bg-[#FDFBF7] border-b border-[#E2E7E1]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+                        <div class="lg:col-span-7 space-y-6">
+                            <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Per a centres pedagògics, gabinets i multidisciplinars</span>
+                            <h1 class="font-editorial text-4xl sm:text-5xl text-[#1A3636] font-semibold leading-tight">
+                                Quan un equip comparteix criteri, els recursos tenen més recorregut
+                            </h1>
+                            <p class="text-lg text-[#2B2B2B] leading-relaxed">
+                                Una formació pot donar idees. Però quan tot l’equip comparteix una manera de pensar els materials, les sessions guanyen coherència.
+                            </p>
+                            <p class="text-base text-[#2B2B2B]/80 leading-relaxed">
+                                Treballem amb centres que volen revisar com fan servir els jocs de taula, donar més eines als seus professionals i construir una manera pròpia de treballar amb recursos lúdics.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-5 bg-[#E2E7E1]/30 p-8 rounded-xl border border-[#E2E7E1] space-y-4">
+                            <h2 class="font-editorial text-xl font-bold text-[#1A3636]">Beneficis clars:</h2>
+                            <ul class="space-y-2 text-sm text-[#2B2B2B]" aria-label="Beneficis per a centres de treballar amb àNiMa">
+                                <li class="flex items-center gap-2">✓ Aprofitar millor els materials que ja teniu al centre.</li>
+                                <li class="flex items-center gap-2">✓ Decidir quins recursos val la pena realment incorporar.</li>
+                                <li class="flex items-center gap-2">✓ Crear criteris de treball homogenis dins l'equip.</li>
+                                <li class="flex items-center gap-2">✓ Dissenyar sessions d'intervenció més estructurades.</li>
+                                <li class="flex items-center gap-2">✓ Integrar ràpidament els nous professionals que s'incorporin.</li>
+                                <li class="flex items-center gap-2">✓ Evitar inversions i compres de jocs innecessàries.</li>
+                                <li class="flex items-center gap-2">✓ Consolidar la vostra pròpia línia metodològica.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Situacions Habituals -->
+                    <div class="bg-[#FDFBF7] border border-[#E2E7E1] rounded-2xl p-8 sm:p-12 space-y-8">
+                        <h2 class="font-editorial text-2xl sm:text-3xl text-[#1A3636] font-semibold text-center">
+                            Us reconeixeu en algunes d'aquestes situacions?
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="p-6 rounded-lg bg-[#E2E7E1]/20 border border-[#1A3636]/5">
+                                <p class="text-sm font-semibold text-[#1A3636] italic">“Tenim molts jocs, però els fem servir poc.”</p>
+                            </div>
+                            <div class="p-6 rounded-lg bg-[#E2E7E1]/20 border border-[#1A3636]/5">
+                                <p class="text-sm font-semibold text-[#1A3636] italic">“Cada professional de l’equip treballa d’una manera diferent.”</p>
+                            </div>
+                            <div class="p-6 rounded-lg bg-[#E2E7E1]/20 border border-[#1A3636]/5">
+                                <p class="text-sm font-semibold text-[#1A3636] italic">“Volem organitzar una formació que sigui realment útil per a tot l’equip.”</p>
+                            </div>
+                            <div class="p-6 rounded-lg bg-[#E2E7E1]/20 border border-[#1A3636]/5">
+                                <p class="text-sm font-semibold text-[#1A3636] italic">“Ens trobem que ens costa molt adaptar materials a perfils molt diversos.”</p>
+                            </div>
+                            <div class="p-6 rounded-lg bg-[#E2E7E1]/20 border border-[#1A3636]/5">
+                                <p class="text-sm font-semibold text-[#1A3636] italic">“No sabem quin tipus de material de joc comprar de cara al curs vinent.”</p>
+                            </div>
+                            <div class="p-6 rounded-lg bg-[#E2E7E1]/20 border border-[#1A3636]/5">
+                                <p class="text-sm font-semibold text-[#1A3636] italic">“Volem que el joc tingui un sentit metodològic clar dins les nostres sessions.”</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-6 text-center">
+                            <button onclick="navigateTo('contacte')" class="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-[#FDFBF7] bg-[#1A3636] hover:bg-[#2A4D4D] rounded-md transition-colors">
+                                Expliqueu-nos el vostre context
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= PÀGINA "PER A PROFESSIONALS" ================= -->
+        <section id="page-professionals" class="page-section">
+            <div class="py-16 sm:py-24 bg-[#FDFBF7] border-b border-[#E2E7E1]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Assessorament individual</span>
+                            <h1 class="font-editorial text-4xl sm:text-5xl text-[#1A3636] font-semibold leading-tight">
+                                Més eines, més criteri i menys improvisació
+                            </h1>
+                            <p class="text-lg text-[#2B2B2B] leading-relaxed">
+                                Fer servir jocs de taula pot ser molt útil. Però també pot generar dubtes si s'utilitzen d'una manera intuïtiva o poc planificada.
+                            </p>
+                            <p class="text-base text-[#2B2B2B]/80 leading-relaxed">
+                                Potser tens un joc que t’agrada, però no saps com adaptar-lo. Potser tens moltes capses i poc temps per analitzar-les de manera rigorosa. O potser busques maneres de sortir de les mateixes dinàmiques de sempre.
+                            </p>
+                            <p class="text-base text-[#1A3636] font-semibold">
+                                A àNiMa t’ajudem a pensar i estructurar aquests recursos partint exclusivament de la teva pràctica professional diària.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-5 bg-[#FDFBF7] border border-[#E2E7E1] p-8 rounded-xl space-y-6 shadow-sm">
+                            <h2 class="font-editorial text-xl font-bold text-[#1A3636]">Punts clau que podem treballar junts:</h2>
+                            <ul class="space-y-3 text-sm text-[#2B2B2B]" aria-label="Objectius del treball per a professionals">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-[#D97450]">•</span> Triar jocs amb més criteri científic i pedagògic.
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-[#D97450]">•</span> Adaptar normes, components i ritmes de partida.
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-[#D97450]">•</span> Donar més estructura i coherència a les sessions d'intervenció.
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-[#D97450]">•</span> Trobar alternatives quan un material no acaba de funcionar.
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-[#D97450]">•</span> Definir paràmetres d'observació durant l'activitat.
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-[#D97450]">•</span> Evitar l'acumulació de recursos i jocs que posteriorment no es faran servir.
+                                </li>
+                            </ul>
+                            <div class="pt-4 border-t border-[#E2E7E1]">
+                                <button onclick="navigateTo('contacte', 'Assessorament professional')" class="w-full text-center py-3 text-sm font-semibold text-[#FDFBF7] bg-[#1A3636] hover:bg-[#2A4D4D] rounded-md transition-colors">
+                                    Parlem de la teva pràctica
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= PÀGINA "SOBRE àNiMa" ================= -->
+        <section id="page-sobre" class="page-section">
+            <div class="py-16 sm:py-24 bg-[#FDFBF7] border-b border-[#E2E7E1]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+                    <div class="max-w-3xl space-y-4">
+                        <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">L'equip darrere el projecte</span>
+                        <h1 class="font-editorial text-4xl sm:text-5xl text-[#1A3636] font-semibold leading-tight">
+                            Dues persones que fa temps que miren els jocs amb ulls professionals
+                        </h1>
+                        <p class="text-lg text-[#2B2B2B] leading-relaxed">
+                            àNiMa neix de la trobada entre dues trajectòries que s’han anat creuant durant anys: la reeducació i l’educació, d’una banda, i els jocs de taula, de l’altra.
+                        </p>
+                        <p class="text-base text-[#2B2B2B]/80 leading-relaxed">
+                            No partim de la idea que jugar ho resol tot. Partim de l’experiència que, quan un recurs està ben escollit i ben acompanyat, pot obrir espais molt interessants de pràctica, comunicació, observació i aprenentatge.
+                        </p>
+                    </div>
+
+                    <!-- Bloc de Perfils -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 pt-8 border-t border-[#E2E7E1]">
+                        <!-- Perfil Logopeda -->
+                        <div class="space-y-4 bg-[#E2E7E1]/20 p-8 rounded-2xl border border-[#E2E7E1]">
+                            <div class="space-y-1">
+                                <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Logopèdia i reeducació</span>
+                                <h2 class="font-editorial text-2xl font-bold text-[#1A3636]">[Nom de la logopeda]</h2>
+                            </div>
+                            <p class="text-sm text-[#2B2B2B]/70 italic">[Imatge: Retrat corporatiu lluminós i natural d'una logopeda especialitzada]</p>
+                            <p class="text-sm sm:text-base text-[#2B2B2B] leading-relaxed">
+                                Logopeda col·legiada, amb experiència en reeducació i intervenció amb infants i adolescents.
+                            </p>
+                            <p class="text-sm sm:text-base text-[#2B2B2B] leading-relaxed">
+                                Fa anys que incorpora els jocs de taula dins la seva pràctica professional, no com un afegit, sinó com una eina que pot ajudar a crear situacions de treball més participatives i significatives.
+                            </p>
+                            <p class="text-sm font-semibold text-[#1A3636]">
+                                Actualment està ampliant la seva formació universitària en Psicologia.
+                            </p>
+                        </div>
+
+                        <!-- Perfil Docent -->
+                        <div class="space-y-4 bg-[#E2E7E1]/20 p-8 rounded-2xl border border-[#E2E7E1]">
+                            <div class="space-y-1">
+                                <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Educació i divulgació</span>
+                                <h2 class="font-editorial text-2xl font-bold text-[#1A3636]">[Nom del docent]</h2>
+                            </div>
+                            <p class="text-sm text-[#2B2B2B]/70 italic">[Imatge: Retrat documental d'un docent i divulgador tècnic de jocs de taula]</p>
+                            <p class="text-sm sm:text-base text-[#2B2B2B] leading-relaxed">
+                                Docent amb experiència en diferents etapes educatives i una trajectòria vinculada a la formació i divulgació sobre jocs de taula.
+                            </p>
+                            <p class="text-sm sm:text-base text-[#2B2B2B] leading-relaxed">
+                                Ha impartit nombroses formacions, ha aprofundit en el potencial educatiu dels jocs i ha estat conductor d’un podcast especialitzat en el sector.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Bloc de Valors -->
+                    <div class="bg-[#1A3636] text-[#FDFBF7] rounded-2xl p-8 sm:p-12 space-y-6">
+                        <div class="max-w-2xl space-y-2">
+                            <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Els nostres pilars</span>
+                            <h2 class="font-editorial text-2xl sm:text-3xl font-semibold">Com treballem a àNiMa</h2>
+                            <p class="text-sm sm:text-base text-[#E2E7E1]/80">
+                                Ens agrada fer les coses amb calma, escoltar abans de proposar i adaptar-nos al context de cada equip de treball.
+                            </p>
+                        </div>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 pt-6 border-t border-[#FDFBF7]/10" aria-label="Valors de treball">
+                            <li class="space-y-2">
+                                <div class="text-[#D97450] font-editorial text-xl font-bold">01</div>
+                                <h3 class="font-bold text-[#FDFBF7] text-base">El rigor sense rigidesa</h3>
+                                <p class="text-xs text-[#E2E7E1]/70">L'ús de bases teòriques clares però aplicades d'una manera pràctica, fresca i adaptada a la pràctica.</p>
+                            </li>
+                            <li class="space-y-2">
+                                <div class="text-[#D97450] font-editorial text-xl font-bold">02</div>
+                                <h3 class="font-bold text-[#FDFBF7] text-base">Propostes realistes</h3>
+                                <p class="text-xs text-[#E2E7E1]/70">Eines que es poden aplicar de veritat en sessions reals de 30 o 45 minuts, sense complexos muntatges.</p>
+                            </li>
+                            <li class="space-y-2">
+                                <div class="text-[#D97450] font-editorial text-xl font-bold">03</div>
+                                <h3 class="font-bold text-[#FDFBF7] text-base">Curiositat i anàlisi</h3>
+                                <p class="text-xs text-[#E2E7E1]/70">Anar al fons de cada joc per saber quines habilitats activa de veritat en l'infant i com optimitzar-lo.</p>
+                            </li>
+                            <li class="space-y-2">
+                                <div class="text-[#D97450] font-editorial text-xl font-bold">04</div>
+                                <h3 class="font-bold text-[#FDFBF7] text-base">Respecte mutu</h3>
+                                <p class="text-xs text-[#E2E7E1]/70">El respecte profund per la tasca i l'experiència diària dels professionals als quals acompanyem.</p>
+                            </li>
+                            <li class="space-y-2">
+                                <div class="text-[#D97450] font-editorial text-xl font-bold">05</div>
+                                <h3 class="font-bold text-[#FDFBF7] text-base">Solucions senzilles</h3>
+                                <p class="text-xs text-[#E2E7E1]/70">Prioritzem les solucions senzilles davant de qualsevol sofisticació artificial innecessària.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= PÀGINA "RECURSOS" (BLOG) ================= -->
+        <section id="page-recursos" class="page-section">
+            <div class="py-16 sm:py-24 bg-[#FDFBF7] border-b border-[#E2E7E1]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                    <div class="max-w-3xl space-y-4">
+                        <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Espai de reflexió pedagògica i recursos</span>
+                        <h1 class="font-editorial text-4xl sm:text-5xl text-[#1A3636] font-semibold">
+                            Recursos pràctics i anàlisi per a professionals
+                        </h1>
+                        <p class="text-lg text-[#2B2B2B]">
+                            Un espai de divulgació dissenyat per donar suport metodològic continu, reflexionar sobre l'ús del joc i oferir criteris aplicables de manera ràpida.
+                        </p>
+                    </div>
+
+                    <!-- Filtre de categories reals (Interactive Pills) -->
+                    <div class="flex flex-wrap gap-2 pb-4 border-b border-[#E2E7E1]" id="blog-filters" role="tablist" aria-label="Filtres de categories d'articles">
+                        <button onclick="filterBlog('all')" class="blog-filter-btn px-4 py-2 text-xs font-bold rounded-full bg-[#1A3636] text-[#FDFBF7] transition-all" role="tab" aria-selected="true">Tots els recursos</button>
+                        <button onclick="filterBlog('reeducacio')" class="blog-filter-btn px-4 py-2 text-xs font-semibold rounded-full bg-[#E2E7E1]/50 text-[#2B2B2B] hover:bg-[#E2E7E1] transition-all" role="tab" aria-selected="false">Joc de taula i reeducació</button>
+                        <button onclick="filterBlog('comunicacio')" class="blog-filter-btn px-4 py-2 text-xs font-semibold rounded-full bg-[#E2E7E1]/50 text-[#2B2B2B] hover:bg-[#E2E7E1] transition-all" role="tab" aria-selected="false">Llenguatge i comunicació</button>
+                        <button onclick="filterBlog('lectoescriptura')" class="blog-filter-btn px-4 py-2 text-xs font-semibold rounded-full bg-[#E2E7E1]/50 text-[#2B2B2B] hover:bg-[#E2E7E1] transition-all" role="tab" aria-selected="false">Lectoescriptura</button>
+                        <button onclick="filterBlog('executives')" class="blog-filter-btn px-4 py-2 text-xs font-semibold rounded-full bg-[#E2E7E1]/50 text-[#2B2B2B] hover:bg-[#E2E7E1] transition-all" role="tab" aria-selected="false">Funcions executives</button>
+                        <button onclick="filterBlog('regulacio')" class="blog-filter-btn px-4 py-2 text-xs font-semibold rounded-full bg-[#E2E7E1]/50 text-[#2B2B2B] hover:bg-[#E2E7E1] transition-all" role="tab" aria-selected="false">Conducta i regulació</button>
+                        <button onclick="filterBlog('adaptacio')" class="blog-filter-btn px-4 py-2 text-xs font-semibold rounded-full bg-[#E2E7E1]/50 text-[#2B2B2B] hover:bg-[#E2E7E1] transition-all" role="tab" aria-selected="false">Adaptació de materials</button>
+                        <button onclick="filterBlog('equips')" class="blog-filter-btn px-4 py-2 text-xs font-semibold rounded-full bg-[#E2E7E1]/50 text-[#2B2B2B] hover:bg-[#E2E7E1] transition-all" role="tab" aria-selected="false">Gestió d’equips</button>
+                        <button onclick="filterBlog('professionals')" class="blog-filter-btn px-4 py-2 text-xs font-semibold rounded-full bg-[#E2E7E1]/50 text-[#2B2B2B] hover:bg-[#E2E7E1] transition-all" role="tab" aria-selected="false">Recursos per a professionals</button>
+                    </div>
+
+                    <!-- Grid de 6 Articles de Blog -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="blog-grid">
+                        
+                        <!-- Article 1 -->
+                        <article class="blog-card bg-[#FDFBF7] border border-[#E2E7E1] rounded-lg overflow-hidden flex flex-col justify-between hover:border-[#1A3636]/30 transition-all" data-category="reeducacio,professionals">
+                            <div class="p-6 space-y-3">
+                                <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Recursos per a professionals</span>
+                                <h3 class="font-editorial text-xl font-semibold text-[#1A3636] leading-snug">Tenir jocs no és tenir una metodologia.</h3>
+                                <p class="text-xs text-[#2B2B2B]/70">[Imatge: Capses de jocs ordenades en prestatgeria, enfocament càlid i proper]</p>
+                                <p class="text-sm text-[#2B2B2B]/80 leading-relaxed">
+                                    Analitzem per què acumular caixes de joc sense un marc de treball estructurat acaba generant sessions poc operatives en el dia a dia dels gabinets.
+                                </p>
+                            </div>
+                            <div class="p-6 pt-0 border-t border-[#E2E7E1]/30 flex justify-between items-center text-xs">
+                                <span class="text-[#2B2B2B]/60 font-medium">3 de juny, 2026</span>
+                                <a href="#" onclick="return false;" class="font-semibold text-[#1A3636] hover:text-[#D97450]">Llegir l'article →</a>
+                            </div>
+                        </article>
+
+                        <!-- Article 2 -->
+                        <article class="blog-card bg-[#FDFBF7] border border-[#E2E7E1] rounded-lg overflow-hidden flex flex-col justify-between hover:border-[#1A3636]/30 transition-all" data-category="reeducacio">
+                            <div class="p-6 space-y-3">
+                                <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Joc de taula i reeducació</span>
+                                <h3 class="font-editorial text-xl font-semibold text-[#1A3636] leading-snug">Com escollir un joc de taula segons l’objectiu de la sessió.</h3>
+                                <p class="text-xs text-[#2B2B2B]/70">[Imatge: Fitxes de fusta geomètriques sobre una taula de fusta clara]</p>
+                                <p class="text-sm text-[#2B2B2B]/80 leading-relaxed">
+                                    Guia pràctica pas a pas per destriar i mapar quines demandes executives o lingüístiques activa cada joc abans de portar-lo a taula.
+                                </p>
+                            </div>
+                            <div class="p-6 pt-0 border-t border-[#E2E7E1]/30 flex justify-between items-center text-xs">
+                                <span class="text-[#2B2B2B]/60 font-medium">21 de maig, 2026</span>
+                                <a href="#" onclick="return false;" class="font-semibold text-[#1A3636] hover:text-[#D97450]">Llegir l'article →</a>
+                            </div>
+                        </article>
+
+                        <!-- Article 3 -->
+                        <article class="blog-card bg-[#FDFBF7] border border-[#E2E7E1] rounded-lg overflow-hidden flex flex-col justify-between hover:border-[#1A3636]/30 transition-all" data-category="adaptacio">
+                            <div class="p-6 space-y-3">
+                                <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Adaptació de materials</span>
+                                <h3 class="font-editorial text-xl font-semibold text-[#1A3636] leading-snug">Quatre adaptacions que poden transformar un joc.</h3>
+                                <p class="text-xs text-[#2B2B2B]/70">[Imatge: Cartes de joc amb un retolador de línia fina de suport al costat]</p>
+                                <p class="text-sm text-[#2B2B2B]/80 leading-relaxed">
+                                    Modificacions ràpides de components que simplifiquen enormement la càrrega perceptiva i fan accessibles jocs complexos a perfils amb dificultat.
+                                </p>
+                            </div>
+                            <div class="p-6 pt-0 border-t border-[#E2E7E1]/30 flex justify-between items-center text-xs">
+                                <span class="text-[#2B2B2B]/60 font-medium">10 de maig, 2026</span>
+                                <a href="#" onclick="return false;" class="font-semibold text-[#1A3636] hover:text-[#D97450]">Llegir l'article →</a>
+                            </div>
+                        </article>
+
+                        <!-- Article 4 -->
+                        <article class="blog-card bg-[#FDFBF7] border border-[#E2E7E1] rounded-lg overflow-hidden flex flex-col justify-between hover:border-[#1A3636]/30 transition-all" data-category="regulacio">
+                            <div class="p-6 space-y-3">
+                                <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Conducta i regulació</span>
+                                <h3 class="font-editorial text-xl font-semibold text-[#1A3636] leading-snug">Competir, cooperar o alternar: com decidir-ho segons el context.</h3>
+                                <p class="text-xs text-[#2B2B2B]/70">[Imatge: Daus i comptadors de fusta en colors naturals i suaus]</p>
+                                <p class="text-sm text-[#2B2B2B]/80 leading-relaxed">
+                                    L'estructura de torn i cooperació canvia completament l'ansietat o implicació de l'infant. Aprenem a orientar-ho de manera correcta.
+                                </p>
+                            </div>
+                            <div class="p-6 pt-0 border-t border-[#E2E7E1]/30 flex justify-between items-center text-xs">
+                                <span class="text-[#2B2B2B]/60 font-medium">28 d'abril, 2026</span>
+                                <a href="#" onclick="return false;" class="font-semibold text-[#1A3636] hover:text-[#D97450]">Llegir l'article →</a>
+                            </div>
+                        </article>
+
+                        <!-- Article 5 -->
+                        <article class="blog-card bg-[#FDFBF7] border border-[#E2E7E1] rounded-lg overflow-hidden flex flex-col justify-between hover:border-[#1A3636]/30 transition-all" data-category="executives">
+                            <div class="p-6 space-y-3">
+                                <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Funcions executives</span>
+                                <h3 class="font-editorial text-xl font-semibold text-[#1A3636] leading-snug">Què observar quan un infant juga.</h3>
+                                <p class="text-xs text-[#2B2B2B]/70">[Imatge: Fitxes en un tauler amb un bloc d'anotacions proper enfocat]</p>
+                                <p class="text-sm text-[#2B2B2B]/80 leading-relaxed">
+                                    Indicadors de conducta que s'esdevenen durant el joc i que ens descobreixen la seva gestió de la frustració, planificació i impulsivitat.
+                                </p>
+                            </div>
+                            <div class="p-6 pt-0 border-t border-[#E2E7E1]/30 flex justify-between items-center text-xs">
+                                <span class="text-[#2B2B2B]/60 font-medium">12 d'abril, 2026</span>
+                                <a href="#" onclick="return false;" class="font-semibold text-[#1A3636] hover:text-[#D97450]">Llegir l'article →</a>
+                            </div>
+                        </article>
+
+                        <!-- Article 6 -->
+                        <article class="blog-card bg-[#FDFBF7] border border-[#E2E7E1] rounded-lg overflow-hidden flex flex-col justify-between hover:border-[#1A3636]/30 transition-all" data-category="reeducacio,professionals">
+                            <div class="p-6 space-y-3">
+                                <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider">Joc de taula i reeducació</span>
+                                <h3 class="font-editorial text-xl font-semibold text-[#1A3636] leading-snug">Errors habituals en l’ús de jocs de taula dins la reeducació.</h3>
+                                <p class="text-xs text-[#2B2B2B]/70">[Imatge: Detall abstracte d'uns daus i un rellotge de sorra inactiu]</p>
+                                <p class="text-sm text-[#2B2B2B]/80 leading-relaxed">
+                                    Revisem les males pràctiques recurrents on el joc és tractat com un premi buit en comptes de ser un agent de canvi realment metodològic.
+                                </p>
+                            </div>
+                            <div class="p-6 pt-0 border-t border-[#E2E7E1]/30 flex justify-between items-center text-xs">
+                                <span class="text-[#2B2B2B]/60 font-medium">29 de març, 2026</span>
+                                <a href="#" onclick="return false;" class="font-semibold text-[#1A3636] hover:text-[#D97450]">Llegir l'article →</a>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <!-- Newsletter Discreta -->
+                    <div class="bg-[#E2E7E1]/40 border border-[#E2E7E1] rounded-2xl p-8 sm:p-12 mt-16 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+                        <div class="max-w-xl space-y-2">
+                            <h3 class="font-editorial text-2xl font-semibold text-[#1A3636]">Rebeu recursos, reflexions i novetats d’àNiMa per a la pràctica professional.</h3>
+                            <p class="text-xs text-[#2B2B2B]/70">Butlletí mensual, sense publicitat excessiva ni frases buides.</p>
+                        </div>
+                        <div class="w-full md:max-w-sm">
+                            <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="space-y-3">
+                                <div class="flex gap-2">
+                                    <label for="newsletter-email" class="sr-only">Correu electrònic</label>
+                                    <input type="email" id="newsletter-email" placeholder="El teu correu electrònic" required class="flex-grow min-w-0 bg-[#FDFBF7] px-4 py-3 text-sm rounded border border-[#E2E7E1] text-[#2B2B2B] focus:ring-1 focus:ring-[#1A3636] focus:border-[#1A3636] outline-none">
+                                    <button type="submit" class="px-5 py-3 text-sm font-semibold bg-[#1A3636] hover:bg-[#2A4D4D] text-[#FDFBF7] rounded transition-colors whitespace-nowrap">
+                                        Subscriure’m
+                                    </button>
+                                </div>
+                                <div id="newsletter-success" class="text-xs text-[#1A3636] font-semibold hidden flex items-center gap-1">
+                                    <svg class="w-4 h-4 text-[#D97450]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                                    S'ha inscrit correctament! Moltes gràcies pel vostre interès.
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= PÀGINA DE CONTACTE ================= -->
+        <section id="page-contacte" class="page-section">
+            <div class="py-16 sm:py-24 bg-[#FDFBF7] border-b border-[#E2E7E1]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                        
+                        <!-- Columna esquerra d'informació de context -->
+                        <div class="lg:col-span-5 space-y-8">
+                            <div class="space-y-4">
+                                <span class="text-xs font-bold text-[#D97450] uppercase tracking-wider font-sans">Contacte</span>
+                                <h1 class="font-editorial text-4xl sm:text-5xl text-[#1A3636] font-semibold leading-tight">
+                                    Expliqueu-nos què necessiteu
+                                </h1>
+                                <p class="text-base text-[#2B2B2B] leading-relaxed">
+                                    Potser voleu formar tot l’equip. Potser teniu molts recursos i voleu ordenar-los. Potser busqueu una mirada externa per pensar com utilitzeu els jocs de taula dins les sessions.
+                                </p>
+                                <p class="text-base text-[#2B2B2B] leading-relaxed">
+                                    Sigui quin sigui el punt de partida, ens podeu explicar el vostre context i mirarem quina proposta us pot encaixar millor.
+                                </p>
+                                <p class="text-base font-semibold text-[#1A3636]">
+                                    No treballem amb paquets tancats. Cada centre, cada equip i cada professional té una manera diferent de treballar.
+                                </p>
+                            </div>
+
+                            <div class="pt-8 border-t border-[#E2E7E1] space-y-4 text-sm text-[#2B2B2B]">
+                                <h2 class="font-editorial text-lg font-bold text-[#1A3636]">Dades directes d’atenció:</h2>
+                                <div class="space-y-2">
+                                    <p class="flex items-center gap-2">
+                                        <svg class="w-4 h-4 text-[#D97450]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                        Correu: <a href="mailto:correu@anima.cat" class="underline font-semibold hover:text-[#D97450]">[correu@anima.cat]</a>
+                                    </p>
+                                    <p class="flex items-center gap-2">
+                                        <svg class="w-4 h-4 text-[#D97450]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                                        Telèfon: <span class="font-semibold">[telèfon]</span>
+                                    </p>
+                                    <p class="flex items-center gap-2">
+                                        <svg class="w-4 h-4 text-[#D97450]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                        Barcelona i àrea metropolitana. Servei presencial i online.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Columna dreta: Formulari Tècnic de Conversió -->
+                        <div class="lg:col-span-7 bg-[#E2E7E1]/20 p-8 sm:p-10 rounded-2xl border border-[#E2E7E1]">
+                            
+                            <!-- Formulari Interactiu -->
+                            <form id="corporate-contact-form" onsubmit="handleContactSubmit(event)" class="space-y-6">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="contact-name" class="block text-xs font-bold text-[#1A3636] uppercase tracking-wider mb-2">Nom i cognoms *</label>
+                                        <input type="text" id="contact-name" required class="w-full bg-[#FDFBF7] px-4 py-3 text-sm rounded border border-[#E2E7E1] text-[#2B2B2B] focus:ring-1 focus:ring-[#1A3636] focus:border-[#1A3636] outline-none">
+                                    </div>
+                                    <div>
+                                        <label for="contact-center" class="block text-xs font-bold text-[#1A3636] uppercase tracking-wider mb-2">Centre o projecte professional *</label>
+                                        <input type="text" id="contact-center" required class="w-full bg-[#FDFBF7] px-4 py-3 text-sm rounded border border-[#E2E7E1] text-[#2B2B2B] focus:ring-1 focus:ring-[#1A3636] focus:border-[#1A3636] outline-none">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="contact-role" class="block text-xs font-bold text-[#1A3636] uppercase tracking-wider mb-2">Càrrec o professió *</label>
+                                        <input type="text" id="contact-role" required class="w-full bg-[#FDFBF7] px-4 py-3 text-sm rounded border border-[#E2E7E1] text-[#2B2B2B] focus:ring-1 focus:ring-[#1A3636] focus:border-[#1A3636] outline-none">
+                                    </div>
+                                    <div>
+                                        <label for="contact-email" class="block text-xs font-bold text-[#1A3636] uppercase tracking-wider mb-2">Correu electrònic *</label>
+                                        <input type="email" id="contact-email" required class="w-full bg-[#FDFBF7] px-4 py-3 text-sm rounded border border-[#E2E7E1] text-[#2B2B2B] focus:ring-1 focus:ring-[#1A3636] focus:border-[#1A3636] outline-none">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="contact-phone" class="block text-xs font-bold text-[#1A3636] uppercase tracking-wider mb-2">Telèfon (opcional)</label>
+                                        <input type="tel" id="contact-phone" class="w-full bg-[#FDFBF7] px-4 py-3 text-sm rounded border border-[#E2E7E1] text-[#2B2B2B] focus:ring-1 focus:ring-[#1A3636] focus:border-[#1A3636] outline-none">
+                                    </div>
+                                    <div>
+                                        <label for="contact-municipality" class="block text-xs font-bold text-[#1A3636] uppercase tracking-wider mb-2">Municipi *</label>
+                                        <input type="text" id="contact-municipality" required class="w-full bg-[#FDFBF7] px-4 py-3 text-sm rounded border border-[#E2E7E1] text-[#2B2B2B] focus:ring-1 focus:ring-[#1A3636] focus:border-[#1A3636] outline-none">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="contact-need" class="block text-xs font-bold text-[#1A3636] uppercase tracking-wider mb-2">Tipus de necessitat *</label>
+                                    <select id="contact-need" required class="w-full bg-[#FDFBF7] px-4 py-3 text-sm rounded border border-[#E2E7E1] text-[#2B2B2B] focus:ring-1 focus:ring-[#1A3636] focus:border-[#1A3636] outline-none">
+                                        <option value="">-- Seleccioneu una necessitat --</option>
+                                        <option value="Formació per a equip">Formació per a equip</option>
+                                        <option value="Revisió de recursos">Revisió de recursos</option>
+                                        <option value="Acompanyament d’implementació">Acompanyament d’implementació</option>
+                                        <option value="Assessorament professional">Assessorament professional</option>
+                                        <option value="Altres">Altres</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="contact-message" class="block text-xs font-bold text-[#1A3636] uppercase tracking-wider mb-2">Explica’ns breument què necessiteu *</label>
+                                    <textarea id="contact-message" rows="4" required class="w-full bg-[#FDFBF7] px-4 py-3 text-sm rounded border border-[#E2E7E1] text-[#2B2B2B] focus:ring-1 focus:ring-[#1A3636] focus:border-[#1A3636] outline-none" placeholder="Ens ajudarà saber qui sou, el tipus de centre, quants professionals hi participaran i què us agradaria explorar..."></textarea>
+                                </div>
+
+                                <div class="flex items-start">
+                                    <div class="flex items-center h-5">
+                                        <input type="checkbox" id="contact-privacy" required class="h-4 w-4 text-[#D97450] border-[#E2E7E1] rounded focus:ring-[#D97450]">
+                                    </div>
+                                    <div class="ml-3 text-xs">
+                                        <label for="contact-privacy" class="text-[#2B2B2B]/80">Accepto la política de privacitat del lloc web. *</label>
+                                    </div>
+                                </div>
+
+                                <div class="pt-2">
+                                    <button type="submit" class="w-full text-center py-4 px-6 text-sm font-bold text-[#FDFBF7] bg-[#1A3636] hover:bg-[#2A4D4D] rounded-md transition-all shadow-sm">
+                                        Enviar la sol·licitud
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Pantalla d'èxit de submissió -->
+                            <div id="contact-success-state" class="hidden text-center py-12 px-6 space-y-6">
+                                <div class="w-16 h-16 bg-[#D97450]/10 text-[#D97450] rounded-full flex items-center justify-center mx-auto">
+                                    <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                                </div>
+                                <div class="space-y-2">
+                                    <h3 class="font-editorial text-2xl font-bold text-[#1A3636]">Gràcies per escriure’ns.</h3>
+                                    <p class="text-sm text-[#2B2B2B] leading-relaxed max-w-md mx-auto">
+                                        Hem rebut el vostre messatge i el llegirem amb atenció. Us respondrem tan aviat com puguem per entendre millor què necessiteu i valorar una proposta que us encaixi.
+                                    </p>
+                                </div>
+                                <button onclick="resetContactForm()" class="inline-flex items-center gap-1 text-xs font-bold text-[#1A3636] underline hover:text-[#D97450]">
+                                    Tornar a mostrar el formulari
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PEU DE PÀGINA / FOOTER DE LA WEB -->
+    <footer class="bg-[#1A3636] text-[#FDFBF7] border-t border-[#1A3636]/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 pb-12 border-b border-[#FDFBF7]/10">
+                
+                <!-- Columna 1: Logo i resum -->
+                <div class="md:col-span-5 space-y-4">
+                    <a href="#" onclick="navigateTo('inici'); return false;" class="flex items-center space-x-2">
+                        <span class="font-editorial text-3xl font-extrabold tracking-tight text-[#FDFBF7]">
+                            àNiMa
+                        </span>
+                        <span class="h-2 w-2 rounded-full bg-[#D97450]"></span>
+                    </a>
+                    <p class="text-sm text-[#E2E7E1]/80 max-w-sm leading-relaxed">
+                        Formació, eines i acompanyament metodològic per a professionals que treballen amb infants i adolescents.
+                    </p>
+                    <p class="text-xs text-[#E2E7E1]/60">
+                        Barcelona i àrea metropolitana · Formació presencial i online.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Enllaços ràpids -->
+                <div class="md:col-span-4 space-y-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-[#D97450]">Explora</h4>
+                    <ul class="grid grid-cols-2 gap-2 text-sm text-[#E2E7E1]/80" aria-label="Enllaços del peu de pàgina">
+                        <li><a href="#" onclick="navigateTo('inici')" class="hover:text-white transition-colors">Inici</a></li>
+                        <li><a href="#" onclick="navigateTo('serveis')" class="hover:text-white transition-colors">Serveis</a></li>
+                        <li><a href="#" onclick="navigateTo('metodologia')" class="hover:text-white transition-colors">Metodologia</a></li>
+                        <li><a href="#" onclick="navigateTo('centres')" class="hover:text-white transition-colors">Per a centres</a></li>
+                        <li><a href="#" onclick="navigateTo('professionals')" class="hover:text-white transition-colors">Per a professionals</a></li>
+                        <li><a href="#" onclick="navigateTo('recursos')" class="hover:text-white transition-colors">Recursos</a></li>
+                        <li><a href="#" onclick="navigateTo('sobre')" class="hover:text-white transition-colors">Sobre àNiMa</a></li>
+                        <li><a href="#" onclick="navigateTo('contacte')" class="hover:text-white transition-colors">Contacte</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Xarxes professionals -->
+                <div class="md:col-span-3 space-y-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-[#D97450]">Xarxes socials</h4>
+                    <ul class="space-y-2 text-sm text-[#E2E7E1]/80" aria-label="Perfils a xarxes socials">
+                        <li>
+                            <a href="#" onclick="return false;" class="hover:text-white flex items-center gap-1 transition-colors">
+                                <svg class="w-4 h-4 text-[#D97450]" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.8v8.37h2.8v-4.67c0-.25.015-.51.09-.69.2-.5.65-1 1.39-1 1 0 1.37.75 1.37 1.85v4.51h2.8M6.5 8.37a1.37 1.37 0 1 0 0-2.75 1.37 1.37 0 0 0 0 2.75M8 18.5V10.13H5.2v8.37H8z"/></svg>
+                                [Enllaç professional LinkedIn]
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="return false;" class="hover:text-white flex items-center gap-1 transition-colors">
+                                <svg class="w-4 h-4 text-[#D97450]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                                [Enllaç professional Instagram]
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Avís de guardavila visible però discret i legal -->
+            <div class="mt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#E2E7E1]/50">
+                <p class="text-[#E2E7E1]/80 max-w-2xl leading-relaxed text-center sm:text-left">
+                    <span class="font-bold text-[#D97450]">àNiMa</span> ofereix serveis de formació i consultoria pedagògica dirigits a professionals i equips. No presta serveis sanitaris ni fa intervenció directa amb infants.
+                </p>
+                <div class="flex flex-wrap gap-x-4 gap-y-2 justify-center">
+                    <a href="#" onclick="return false;" class="hover:underline">Avís legal</a>
+                    <a href="#" onclick="return false;" class="hover:underline">Política de privacitat</a>
+                    <a href="#" onclick="return false;" class="hover:underline">Política de cookies</a>
+                    <a href="#" onclick="return false;" class="hover:underline">Condicions de contractació</a>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-[#FDFBF7]/5 text-center text-[10px] text-[#E2E7E1]/30">
+                © 2026 àNiMa. Tots els drets reservats. Grafia de la marca respectada: àNiMa.
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY MOBILE CALL-TO-ACTION BAR (WCAG & Usability rule) -->
+    <div class="lg:hidden sticky bottom-0 z-40 bg-[#FDFBF7] border-t border-[#E2E7E1] px-4 py-3 flex items-center justify-between shadow-lg">
+        <div class="flex flex-col">
+            <span class="font-editorial text-sm font-extrabold text-[#1A3636]">àNiMa</span>
+            <span class="text-[10px] text-[#2B2B2B]/70">Consultoria pedagògica</span>
+        </div>
+        <button onclick="navigateTo('contacte')" class="px-5 py-2.5 text-xs font-bold text-[#FDFBF7] bg-[#D97450] hover:bg-[#1A3636] rounded uppercase tracking-wider transition-colors">
+            Parlem-ne
+        </button>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Funció de Gestió del Menú Mòbil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+            mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+            mobileMenu.classList.toggle('hidden');
+            hamburgerIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+        // Funció del Router d'una sola pàgina (Single Page Switching)
+        function navigateTo(pageId, preSelectedNeed = '') {
+            // Tancar menú mòbil si està obert
+            mobileMenu.classList.add('hidden');
+            hamburgerIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+
+            // Amagar totes les pàgines
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Mostrar la pàgina desitjada
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Actualitzar enllaços actius en el Header (Desktop i Mòbil)
+            updateActiveLinks(pageId);
+
+            // Si es vol preseleccionar una necessitat al formulari de contacte (de botons servei)
+            if (preSelectedNeed !== '') {
+                const needDropdown = document.getElementById('contact-need');
+                if (needDropdown) {
+                    needDropdown.value = preSelectedNeed;
+                }
+            }
+        }
+
+        // Marcar enllaços actius
+        function updateActiveLinks(pageId) {
+            // Desktop Links
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.remove('text-[#2B2B2B]');
+                    link.classList.add('text-[#D97450]', 'font-bold');
+                } else {
+                    link.classList.add('text-[#2B2B2B]');
+                    link.classList.remove('text-[#D97450]', 'font-bold');
+                }
+            });
+
+            // Mobile Links
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+            mobileLinks.forEach(link => {
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('bg-[#E2E7E1]/50', 'text-[#1A3636]', 'font-bold');
+                    link.classList.remove('text-[#2B2B2B]', 'hover:bg-[#E2E7E1]/30');
+                } else {
+                    link.classList.remove('bg-[#E2E7E1]/50', 'text-[#1A3636]', 'font-bold');
+                    link.classList.add('text-[#2B2B2B]', 'hover:bg-[#E2E7E1]/30');
+                }
+            });
+        }
+
+        // Filtre del Blog / Recursos
+        function filterBlog(category) {
+            // Actualitzar estat actiu dels filtres
+            const filterButtons = document.querySelectorAll('.blog-filter-btn');
+            filterButtons.forEach(btn => {
+                btn.classList.remove('bg-[#1A3636]', 'text-[#FDFBF7]');
+                btn.classList.add('bg-[#E2E7E1]/50', 'text-[#2B2B2B]');
+                btn.setAttribute('aria-selected', 'false');
+            });
+
+            // Trobar el botó corresponent i canviar-li l'estat visual
+            const currentButton = event.currentTarget;
+            if (currentButton) {
+                currentButton.classList.remove('bg-[#E2E7E1]/50', 'text-[#2B2B2B]');
+                currentButton.classList.add('bg-[#1A3636]', 'text-[#FDFBF7]');
+                currentButton.setAttribute('aria-selected', 'true');
+            }
+
+            // Filtrar targetes
+            const cards = document.querySelectorAll('.blog-card');
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = 'flex';
+                } else {
+                    const categories = card.getAttribute('data-category').split(',');
+                    if (categories.includes(category)) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // Formulari d'inscripció a la Newsletter
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            const successText = document.getElementById('newsletter-success');
+
+            if (emailInput.value) {
+                // Simulem l'enviament desant temporalment de manera in-memory
+                successText.classList.remove('hidden');
+                emailInput.value = '';
+                setTimeout(() => {
+                    successText.classList.add('hidden');
+                }, 6000);
+            }
+        }
+
+        // Formulari de Contacte Corporatiu (Conversió Principal)
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const form = document.getElementById('corporate-contact-form');
+            const successState = document.getElementById('contact-success-state');
+
+            // Simulem un enviament ràpid
+            form.classList.add('hidden');
+            successState.classList.remove('hidden');
+        }
+
+        function resetContactForm() {
+            const form = document.getElementById('corporate-contact-form');
+            const successState = document.getElementById('contact-success-state');
+
+            form.reset();
+            form.classList.remove('hidden');
+            successState.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
